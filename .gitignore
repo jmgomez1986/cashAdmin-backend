@@ -1,0 +1,6 @@
+/.atl
+/node_modules
+/coverage
+.env
+.DS_Store
+dist

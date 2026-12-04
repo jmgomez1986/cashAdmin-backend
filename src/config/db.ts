@@ -1,5 +1,7 @@
 import { Sequelize } from 'sequelize';
 import dotenv from 'dotenv';
+// Importar modelos para que se registren en db
+import { BudgetModel } from '../models/index';
 
 dotenv.config();
 
@@ -10,9 +12,15 @@ if (!process.env.DATABASE_URL) {
 }
 
 export const db = new Sequelize(process.env.DATABASE_URL, {
+  dialect: 'postgres',
+  logging: false,
   dialectOptions: {
     ssl: {
-      require: false,
+      require: true,
+      rejectUnauthorized: false,
     },
   },
 });
+
+// Registro de modelos
+export const Budget = BudgetModel(db);

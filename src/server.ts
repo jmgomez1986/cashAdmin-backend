@@ -1,6 +1,20 @@
 import express from 'express';
 import colors from 'colors';
 import morgan from 'morgan';
+import { db } from './config/db';
+
+const connectDB = async () => {
+  try {
+    await db.authenticate();
+    db.sync();
+    console.log(colors.green.bold('Database connected successfully'));
+  } catch (error) {
+    // console.error(error);
+    console.log(colors.red.bold('Database connected failed'));
+  }
+};
+
+connectDB();
 
 const app = express();
 

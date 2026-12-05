@@ -3,7 +3,19 @@ import { Budget } from '../models';
 
 export class BudgetController {
   static getAll = async (req: Request, res: Response) => {
-    console.log('GET /api/budgets');
+    try {
+      const budgets = await Budget.findAll({
+        order: [['createdAt', 'DESC']],
+        // TODO: Fltrar por el usuario autenticado
+        // limit: 1,
+        // where: {
+        //   name: 'Vacaciones',
+        // },
+      });
+      res.status(200).json(budgets);
+    } catch (error) {
+      res.status(500).json({ message: 'Error fetching budgets', error });
+    }
   };
 
   static create = async (req: Request, res: Response) => {

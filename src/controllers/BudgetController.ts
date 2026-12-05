@@ -56,6 +56,16 @@ export class BudgetController {
   };
 
   static deleteById = async (req: Request, res: Response) => {
-    console.log('DELETE /api/budgets/:id');
+    try {
+      const { id } = req.params;
+      const budget = await Budget.findByPk(id as string);
+      if (!budget) {
+        return res.status(404).json({ message: 'Budget not found' });
+      }
+      await budget.destroy();
+      res.json('Budget deleted successfully');
+    } catch (error) {
+      res.status(500).json({ message: 'Error fetching budget with ID', error });
+    }
   };
 }

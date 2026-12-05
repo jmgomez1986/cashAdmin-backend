@@ -47,6 +47,15 @@ router.put(
   handleInputErrors,
   BudgetController.updateById,
 );
-router.delete('/:id', BudgetController.deleteById);
+router.delete(
+  '/:id',
+  param('id')
+    .isInt()
+    .withMessage('Id is not valid')
+    .custom((value) => value > 0)
+    .withMessage('Id should be greater than 0'),
+  handleInputErrors,
+  BudgetController.deleteById,
+);
 
 export default router;

@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { Budget } from '../models';
 
 export class BudgetController {
   static getAll = async (req: Request, res: Response) => {
@@ -6,7 +7,13 @@ export class BudgetController {
   };
 
   static create = async (req: Request, res: Response) => {
-    console.log('POST /api/budgets');
+    try {
+      const budget = await Budget.create(req.body);
+      budget.save();
+      res.status(201).json('Budget created successfully');
+    } catch (error) {
+      res.status(500).json({ message: 'Error creating budget', error });
+    }
   };
 
   static getById = async (req: Request, res: Response) => {

@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { Budget } from '../models';
+import { Budget, Expense } from '../models';
 
 export class BudgetController {
   static getAll = async (req: Request, res: Response) => {
@@ -29,7 +29,10 @@ export class BudgetController {
   };
 
   static getById = async (req: Request, res: Response) => {
-    res.json(req.budget);
+    const budget = await Budget.findByPk(req.budget.get('id') as string, {
+      include: 'expenses',
+    });
+    res.json(budget);
   };
 
   static updateById = async (req: Request, res: Response) => {

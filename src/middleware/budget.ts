@@ -4,7 +4,7 @@ import { Budget } from '../models';
 
 /*
  * Con esto declaramos que el objeto Request de Express tiene una propiedad budget opcional de tipo Budget,
- * para pasar el presupuesto encontrado en el request hacia el siguiebte middleware
+ * para pasar el presupuesto encontrado en el request hacia el siguiente middleware
  */
 
 declare global {

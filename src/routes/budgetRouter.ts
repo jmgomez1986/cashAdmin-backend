@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { body, param } from 'express-validator';
 import { BudgetController } from '../controllers/BudgetController';
 import { handleInputErrors } from '../middleware/validation';
+import { validateBudgetExists, validateBudgetId } from '../middleware/budget';
 
 const router = Router();
 
@@ -21,21 +22,14 @@ router.post(
 );
 router.get(
   '/:id',
-  param('id')
-    .isInt()
-    .withMessage('Id is not valid')
-    .custom((value) => value > 0)
-    .withMessage('Id should be greater than 0'),
-  handleInputErrors,
+  validateBudgetId,
+  validateBudgetExists,
   BudgetController.getById,
 );
 router.put(
   '/:id',
-  param('id')
-    .isInt()
-    .withMessage('Id is not valid')
-    .custom((value) => value > 0)
-    .withMessage('Id should be greater than 0'),
+  validateBudgetId,
+  validateBudgetExists,
   body('name').notEmpty().withMessage('Name is required'),
   body('amount')
     .notEmpty()
@@ -49,12 +43,8 @@ router.put(
 );
 router.delete(
   '/:id',
-  param('id')
-    .isInt()
-    .withMessage('Id is not valid')
-    .custom((value) => value > 0)
-    .withMessage('Id should be greater than 0'),
-  handleInputErrors,
+  validateBudgetId,
+  validateBudgetExists,
   BudgetController.deleteById,
 );
 

@@ -29,43 +29,16 @@ export class BudgetController {
   };
 
   static getById = async (req: Request, res: Response) => {
-    try {
-      const { id } = req.params;
-      const budget = await Budget.findByPk(id as string);
-      if (!budget) {
-        return res.status(404).json({ message: 'Budget not found' });
-      }
-      res.json(budget);
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching budget with ID', error });
-    }
+    res.json(req.budget);
   };
 
   static updateById = async (req: Request, res: Response) => {
-    try {
-      const { id } = req.params;
-      const budget = await Budget.findByPk(id as string);
-      if (!budget) {
-        return res.status(404).json({ message: 'Budget not found' });
-      }
-      await budget.update(req.body);
-      res.json('Budget updated successfully');
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching budget with ID', error });
-    }
+    await req.budget.update(req.body);
+    res.json('Budget updated successfully');
   };
 
   static deleteById = async (req: Request, res: Response) => {
-    try {
-      const { id } = req.params;
-      const budget = await Budget.findByPk(id as string);
-      if (!budget) {
-        return res.status(404).json({ message: 'Budget not found' });
-      }
-      await budget.destroy();
-      res.json('Budget deleted successfully');
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching budget with ID', error });
-    }
+    await req.budget.destroy();
+    res.json('Budget deleted successfully');
   };
 }

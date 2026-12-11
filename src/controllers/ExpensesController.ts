@@ -27,5 +27,8 @@ export class ExpensesController {
     res.json('Expense updated successfully');
   };
 
-  static deleteById = async (req: Request, res: Response) => {};
+  static deleteById = async (req: Request, res: Response) => {
+    await req.expense.destroy();
+    res.json('Expense deleted successfully');
+  };
 }

@@ -7,6 +7,7 @@ import {
   validateBudgetId,
   validateBudgetInput,
 } from '../middleware/budget';
+import { ExpensesController } from '../controllers/ExpensesController';
 
 const router = Router();
 
@@ -29,5 +30,12 @@ router.put(
   BudgetController.updateById,
 );
 router.delete('/:budgetId', BudgetController.deleteById);
+
+/** Routes for expenses - Example:  /api/budgets/10/expenses (POST) (Patron ROA)*/
+router.get('/budgetId/expenses', ExpensesController.getAll);
+router.post('/budgetId/expenses', ExpensesController.create);
+router.get('/budgetId/expenses/:expenseId', ExpensesController.getById);
+router.put('/budgetId/expenses/:expenseId', ExpensesController.updateById);
+router.delete('/budgetId/expenses/:expenseId', ExpensesController.deleteById);
 
 export default router;

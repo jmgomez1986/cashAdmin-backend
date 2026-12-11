@@ -21,7 +21,7 @@ export class BudgetController {
   static create = async (req: Request, res: Response) => {
     try {
       const budget = await Budget.create(req.body);
-      budget.save();
+      await budget.save();
       res.status(201).json('Budget created successfully');
     } catch (error) {
       res.status(500).json({ message: 'Error creating budget', error });

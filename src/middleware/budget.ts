@@ -2,10 +2,10 @@ import { Request, Response, NextFunction } from 'express';
 import { param, body, validationResult } from 'express-validator';
 import { Budget } from '../models';
 
-/* 
-Con esto declaramos que el objeto Request de Express tiene una propiedad budget opcional de tipo Budget,
-para pasar el presupuesto encontrado en el request hacia el siguiebte middleware
-*/
+/*
+ * Con esto declaramos que el objeto Request de Express tiene una propiedad budget opcional de tipo Budget,
+ * para pasar el presupuesto encontrado en el request hacia el siguiebte middleware
+ */
 
 declare global {
   namespace Express {

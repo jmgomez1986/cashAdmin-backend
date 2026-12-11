@@ -6,6 +6,7 @@ export class BudgetController {
     try {
       const budgets = await Budget.findAll({
         order: [['createdAt', 'DESC']],
+        include: 'expenses',
         // TODO: Fltrar por el usuario autenticado
         // limit: 1,
         // where: {

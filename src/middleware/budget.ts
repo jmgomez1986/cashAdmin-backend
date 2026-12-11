@@ -20,7 +20,7 @@ export const validateBudgetId = async (
   res: Response,
   next: NextFunction,
 ) => {
-  await param('id')
+  await param('budgetId')
     .isInt()
     .withMessage('Id is not valid')
     .custom((value) => value > 0)
@@ -40,9 +40,9 @@ export const validateBudgetExists = async (
   res: Response,
   next: NextFunction,
 ) => {
-  const { id } = req.params;
+  const { budgetId } = req.params;
   try {
-    const budget = await Budget.findByPk(id as string);
+    const budget = await Budget.findByPk(budgetId as string);
     if (!budget) {
       return res.status(404).json({ message: 'Budget not found' });
     }
@@ -52,6 +52,6 @@ export const validateBudgetExists = async (
     console.error('Error fetching budget with ID:', error);
     return res
       .status(500)
-      .json({ message: `Error fetching budget with ID: ${id}` });
+      .json({ message: `Error fetching budget with ID: ${budgetId}` });
   }
 };

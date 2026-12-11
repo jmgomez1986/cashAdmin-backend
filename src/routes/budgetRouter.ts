@@ -7,8 +7,8 @@ import { validateBudgetExists, validateBudgetId } from '../middleware/budget';
 const router = Router();
 
 // Cada vez que se encuentre un parámetro 'id' en la ruta, se ejecutará el middleware indicado
-router.param('id', validateBudgetId);
-router.param('id', validateBudgetExists);
+router.param('budgetId', validateBudgetId);
+router.param('budgetId', validateBudgetExists);
 
 router.get('/', BudgetController.getAll);
 router.post(
@@ -24,9 +24,9 @@ router.post(
   handleInputErrors,
   BudgetController.create,
 );
-router.get('/:id', BudgetController.getById);
+router.get('/:budgetId', BudgetController.getById);
 router.put(
-  '/:id',
+  '/:budgetId',
   body('name').notEmpty().withMessage('Name is required'),
   body('amount')
     .notEmpty()
@@ -38,6 +38,6 @@ router.put(
   handleInputErrors,
   BudgetController.updateById,
 );
-router.delete('/:id', BudgetController.deleteById);
+router.delete('/:budgetId', BudgetController.deleteById);
 
 export default router;

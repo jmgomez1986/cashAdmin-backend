@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { param, validationResult } from 'express-validator';
+import { param, body, validationResult } from 'express-validator';
 import { Budget } from '../models';
 
 /* 
@@ -54,4 +54,22 @@ export const validateBudgetExists = async (
       .status(500)
       .json({ message: `Error fetching budget with ID: ${budgetId}` });
   }
+};
+
+export const validateBudgetInput = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  await body('name').notEmpty().withMessage('Name is required').run(req);
+  await body('amount')
+    .notEmpty()
+    .withMessage('Amount is required')
+    .isNumeric()
+    .withMessage('Amount must be a number')
+    .custom((value) => value > 0)
+    .withMessage('Amount should be greater than 0')
+    .run(req);
+
+  next();
 };

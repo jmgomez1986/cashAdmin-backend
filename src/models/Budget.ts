@@ -6,7 +6,6 @@ export const BudgetModel = (sequelize: Sequelize) => {
     {
       id: {
         type: DataTypes.INTEGER,
-        // defaultValue: DataTypes.UUIDV4,
         autoIncrement: true,
         primaryKey: true,
       },
@@ -17,6 +16,16 @@ export const BudgetModel = (sequelize: Sequelize) => {
       amount: {
         type: DataTypes.DECIMAL(10, 2),
         allowNull: false,
+      },
+      userId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+          model: 'users',
+          key: 'id',
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE',
       },
     },
     {

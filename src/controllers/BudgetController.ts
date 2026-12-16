@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { Budget, Expense } from '../models';
+import { Budget } from '../models';
 
 export class BudgetController {
   static getAll = async (req: Request, res: Response) => {

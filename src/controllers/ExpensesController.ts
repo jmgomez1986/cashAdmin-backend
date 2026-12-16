@@ -5,11 +5,11 @@ export class ExpensesController {
   static create = async (req: Request, res: Response) => {
     // console.log('Budget Id from params: ', req.params.budgetId); // budget id obtenido de los parametros de la ruta
     // console.log('Budget Id from DB: ', req.budget?.get('id')); // budget id obtenido del middleware validateBudgetExists
-    const budgetId = req.budget?.get('id') as number;
+    const budgetId = req.budget!.id;
     try {
       const expense = await Expense.create({
         ...req.body,
-        budgetId: req.budget?.get('id') as number,
+        budgetId,
       });
       await expense.save();
       res.status(201).json('Expense created successfully');

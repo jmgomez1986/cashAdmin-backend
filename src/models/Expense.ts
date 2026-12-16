@@ -1,7 +1,23 @@
-import { DataTypes, type Sequelize } from 'sequelize';
+import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
+
+export interface ExpenseAttributes {
+  id: number;
+  name: string;
+  amount: string; // DECIMAL(10, 2) + pg => string en runtime
+  budgetId: number;
+}
+
+export type ExpenseCreationAttributes = Optional<ExpenseAttributes, 'id'>;
+
+export class Expense extends Model<ExpenseAttributes, ExpenseCreationAttributes> {
+  declare id: number;
+  declare name: string;
+  declare amount: string;
+  declare budgetId: number;
+}
 
 export const ExpenseModel = (sequelize: Sequelize) => {
-  return sequelize.define(
+  return sequelize.define<Expense>(
     'Expense',
     {
       id: {

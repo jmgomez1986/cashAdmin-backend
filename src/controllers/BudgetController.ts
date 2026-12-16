@@ -30,7 +30,7 @@ export class BudgetController {
   };
 
   static getById = async (req: Request, res: Response) => {
-    const budget = await Budget.findByPk(req.budget.get('id') as string, {
+    const budget = await Budget.findByPk(req.budget!.id, {
       include: 'expenses',
     });
     res.json(budget);

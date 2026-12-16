@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { User } from '../models';
 import { hasPassword } from '../utils/auth';
+import { generateToken } from '../utils/token';
 
 export class AuthController {
   static createAccount = async (req: Request, res: Response) => {
@@ -13,7 +14,12 @@ export class AuthController {
     }
     try {
       const hashedPassword = await hasPassword(password);
-      const user = await User.create({ ...req.body, password: hashedPassword });
+      const token = generateToken();
+      const user = await User.create({
+        ...req.body,
+        password: hashedPassword,
+        token,
+      });
       await user.save();
       res.status(201).json({ message: 'Account created successfully' });
     } catch (error) {

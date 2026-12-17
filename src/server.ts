@@ -20,7 +20,7 @@ connectDB();
 
 const app = express();
 
-app.use(morgan('dev'));
+app.use(morgan('dev')); // logger de peticiones HTTP. Es un middleware que, por cada request que llega al servidor, imprime una línea en la consola. Con el formato 'dev'
 
 app.use(express.json());
 

@@ -21,7 +21,7 @@ export class AuthController {
         password: hashedPassword,
         token,
       });
-      await user.save();
+      // await user.save(); // Ya con el create se crea el registro en la DB, el save no hace falta
       await AuthEmail.sendConfirmationEmail({
         name: user.name,
         email: user.email,
@@ -30,6 +30,31 @@ export class AuthController {
       res.status(201).json({ message: 'Account created successfully' });
     } catch (error) {
       res.status(500).json({ message: 'Error creating account', error });
+    }
+  };
+
+  static confirmAccount = async (req: Request, res: Response) => {
+    const { token } = req.body;
+    const user = await User.findOne({ where: { token } });
+    if (!user) return res.status(401).json({ error: 'Invalid token' });
+
+    try {
+      /* Al tener la instancia del findone, conviene usar instancia+save */
+      user.confirm = true;
+      user.token = null;
+      await user.save();
+      /* Otra forma            
+      await User.update(
+        {
+          token: null,
+          confirm: true,
+        },
+        { where: { token } },
+      );
+      */
+      res.status(200).json({ message: 'Account confirmed successfully' });
+    } catch (error) {
+      res.status(500).json({ message: 'Error confirming account', error });
     }
   };
 }

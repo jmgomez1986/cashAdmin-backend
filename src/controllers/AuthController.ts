@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { User } from '../models';
 import { hasPassword } from '../utils/auth';
 import { generateToken } from '../utils/token';
+import { AuthEmail } from '../emails/AuthEmail';
 
 export class AuthController {
   static createAccount = async (req: Request, res: Response) => {
@@ -21,6 +22,11 @@ export class AuthController {
         token,
       });
       await user.save();
+      await AuthEmail.sendConfirmationEmail({
+        name: user.name,
+        email: user.email,
+        token,
+      });
       res.status(201).json({ message: 'Account created successfully' });
     } catch (error) {
       res.status(500).json({ message: 'Error creating account', error });

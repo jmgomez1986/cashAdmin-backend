@@ -75,7 +75,72 @@ export class AuthController {
       const jwt = generateJWT(user.id.toString());
       res.status(200).json({ message: 'Login successfully', webToken: jwt });
     } catch (error) {
-      res.status(500).json({ message: 'Error confirming account', error });
+      res.status(500).json({ message: 'Error login', error });
+    }
+  };
+
+  static forgotPassword = async (req: Request, res: Response) => {
+    try {
+      const { email } = req.body;
+      const user = await User.findOne({ where: { email } });
+      if (!user) return res.status(404).json({ error: 'User not found' });
+
+      const token = generateToken();
+
+      user.confirm = false;
+      user.token = token;
+      await user.save();
+
+      await AuthEmail.sendPasswordResetToken({
+        name: user.name,
+        email: user.email,
+        token,
+      });
+
+      res.status(200).json({
+        message: 'Token for recovery Password was sended successfully',
+      });
+    } catch (error) {
+      res
+        .status(500)
+        .json({ message: 'Error send token for recovery password', error });
+    }
+  };
+
+  static validateToken = async (req: Request, res: Response) => {
+    try {
+      const { token } = req.body;
+      const tokenExists = await User.findOne({ where: { token } });
+      if (!tokenExists) return res.status(404).json({ error: 'Invalid token' });
+
+      res.status(200).json({
+        message: 'Token valid',
+      });
+    } catch (error) {
+      res.status(500).json({ message: 'Error validate account', error });
+    }
+  };
+
+  static resetPasswordWithToken = async (req: Request, res: Response) => {
+    try {
+      const { token } = req.params;
+      const { password } = req.body;
+      const user = await User.findOne({ where: { token } });
+      if (!user)
+        return res
+          .status(404)
+          .json({ error: 'User not found with this token' });
+      const hashedPassword = await hasPassword(password);
+      user.password = hashedPassword;
+      user.confirm = true;
+      user.token = null;
+      await user.save();
+
+      res.status(200).json({
+        message: 'Reset password successfully',
+      });
+    } catch (error) {
+      res.status(500).json({ message: 'Error at reseting password', error });
     }
   };
 }

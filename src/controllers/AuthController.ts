@@ -1,8 +1,9 @@
 import type { Request, Response } from 'express';
 import { User } from '../models';
-import { hasPassword } from '../utils/auth';
+import { checkPassword, hasPassword } from '../utils/auth';
 import { generateToken } from '../utils/token';
 import { AuthEmail } from '../emails/AuthEmail';
+import { generateJWT } from '../utils/jwt';
 
 export class AuthController {
   static createAccount = async (req: Request, res: Response) => {
@@ -53,6 +54,26 @@ export class AuthController {
       );
       */
       res.status(200).json({ message: 'Account confirmed successfully' });
+    } catch (error) {
+      res.status(500).json({ message: 'Error confirming account', error });
+    }
+  };
+
+  static login = async (req: Request, res: Response) => {
+    try {
+      const { email, password } = req.body;
+      const user = await User.findOne({ where: { email } });
+      if (!user)
+        return res
+          .status(404)
+          .json({ error: 'Invalid credentials. User not found' });
+      if (!user.confirm)
+        return res.status(403).json({ error: 'Account is not confirmed' });
+      const passwordCorrect = await checkPassword(user.password, password);
+      if (!passwordCorrect)
+        return res.status(401).json({ error: 'Password is not valid' });
+      const jwt = generateJWT(user.id.toString());
+      res.status(200).json({ message: 'Login successfully', webToken: jwt });
     } catch (error) {
       res.status(500).json({ message: 'Error confirming account', error });
     }

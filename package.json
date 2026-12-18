@@ -20,6 +20,7 @@
     "express-rate-limit": "^8.7.6",
     "express-validator": "^7.3.2",
     "i": "^0.3.7",
+    "jsonwebtoken": "^9.0.3",
     "morgan": "^1.12.1",
     "nodemailer": "^10.6.7",
     "npm": "^12.2.3",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.10",
     "@types/node": "^26.6.11",
     "nodemon": "^3.1.14",

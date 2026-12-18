@@ -78,4 +78,18 @@ router.post(
 // /api/auth/user
 router.get('/user', authenticate, AuthController.getUser);
 
+// /api/auth/update-password
+router.post(
+  '/update-password',
+  authenticate,
+  body('currentPassword')
+    .notEmpty()
+    .withMessage('Current Password is required'),
+  body('newPassword')
+    .isLength({ min: 8 })
+    .withMessage('New Password must be at least 8 characters long'),
+  handleInputErrors,
+  AuthController.updateCurrentUserPassword,
+);
+
 export default router;

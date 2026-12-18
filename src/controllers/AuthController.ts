@@ -3,7 +3,7 @@ import { User } from '../models';
 import { checkPassword, hasPassword } from '../utils/auth';
 import { generateToken } from '../utils/token';
 import { AuthEmail } from '../emails/AuthEmail';
-import { generateJWT } from '../utils/jwt';
+import { decodedJWT, generateJWT } from '../utils/jwt';
 
 export class AuthController {
   static createAccount = async (req: Request, res: Response) => {
@@ -141,6 +141,26 @@ export class AuthController {
       });
     } catch (error) {
       res.status(500).json({ message: 'Error at reseting password', error });
+    }
+  };
+
+  static getUser = async (req: Request, res: Response) => {
+    const bearer = req.headers.authorization;
+    if (!bearer) return res.status(401).json({ error: 'Not Authorized' });
+    const [, token] = bearer.split(' ');
+    if (!token) return res.status(401).json({ error: 'Invalid Token' });
+    try {
+      const decoded = decodedJWT(token);
+      if (typeof decoded === 'object' && decoded.id) {
+        const user = await User.findByPk(decoded.id, {
+          attributes: ['id', 'name', 'email'],
+        });
+
+        if (!user) return res.status(404).json({ error: 'User not found' });
+        res.status(200).json(user);
+      }
+    } catch (error) {
+      res.status(500).json({ message: 'Invalid Token', error });
     }
   };
 }

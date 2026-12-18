@@ -74,4 +74,7 @@ router.post(
   AuthController.resetPasswordWithToken,
 );
 
+// /api/auth/user
+router.get('/user', AuthController.getUser);
+
 export default router;

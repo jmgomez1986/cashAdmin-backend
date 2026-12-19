@@ -170,4 +170,19 @@ export class AuthController {
 
     res.status(200).json('Password has been changed successfully');
   };
+
+  static checkPassword = async (req: Request, res: Response) => {
+    const { password } = req.body;
+
+    const { id } = req.user;
+
+    const user = await User.findByPk(id);
+
+    const isPasswordCorrect = await checkPassword(user.password, password);
+
+    if (!isPasswordCorrect)
+      return res.status(401).json({ error: 'Password is incorrect' });
+
+    res.status(200).json('Password is correct');
+  };
 }
